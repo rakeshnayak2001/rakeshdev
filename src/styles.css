@@ -35,6 +35,8 @@
   --color-glow: var(--glow);
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -141,6 +143,14 @@
   color: transparent;
 }
 
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
 @utility accent-glow {
   box-shadow: var(--shadow-glow);
 }
@@ -215,3 +225,57 @@
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-4px); }
 }
+
+/* ---------- Effects ---------- */
+.stack-gap { --gap: 62px; }
+@media (min-width: 768px) { .stack-gap { --gap: 92px; } }
+
+@keyframes flow-dot {
+  from { left: -6%; }
+  to { left: 106%; }
+}
+
+/* Blueprint reveal */
+.blueprint-paper {
+  background-color: #1d4ed8;
+  background-image:
+    linear-gradient(oklch(1 0 0 / 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(1 0 0 / 0.16) 1px, transparent 1px),
+    linear-gradient(oklch(1 0 0 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(1 0 0 / 0.07) 1px, transparent 1px);
+  background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+}
+.blueprint-ink, .blueprint-ink * {
+  background: transparent !important;
+  color: oklch(0.97 0.01 250) !important;
+  border-color: oklch(1 0 0 / 0.75) !important;
+  box-shadow: none !important;
+}
+.blueprint-ink * { border-style: dashed !important; }
+.blueprint-ink .bp-solid { border-style: solid !important; }
+.blueprint-ink .bp-fill { outline: 1px solid oklch(1 0 0 / 0.75); }
+.blueprint-ink .bp-emoji { filter: grayscale(1) brightness(4) contrast(0.6); opacity: 0.7; }
+
+.reveal-lens {
+  -webkit-mask-image: radial-gradient(circle var(--r, 0px) at var(--mx, 50%) var(--my, 50%), #000 98%, transparent 100%);
+  mask-image: radial-gradient(circle var(--r, 0px) at var(--mx, 50%) var(--my, 50%), #000 98%, transparent 100%);
+}
+
+/* Text-mask zoom */
+@keyframes aurora {
+  0% { transform: translate(-10%, -10%) rotate(0deg) scale(1.2); }
+  50% { transform: translate(8%, 6%) rotate(180deg) scale(1.4); }
+  100% { transform: translate(-10%, -10%) rotate(360deg) scale(1.2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
+
+@property --r {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+.lens-host { transition: --r 0.45s var(--ease-spring); }
+.lens-host.lens-full { --r: 1400px !important; transition-duration: 0.9s; }
