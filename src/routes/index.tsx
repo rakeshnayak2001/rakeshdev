@@ -23,13 +23,21 @@ function Index() {
       <Navbar />
       <div className="relative z-10">
         <Hero />
-        <div className="content-visibility-auto"><About /></div>
-        <div className="content-visibility-auto"><Flagship /></div>
-        <div className="content-visibility-auto"><Projects /></div>
-        <div className="content-visibility-auto"><Experience /></div>
-        <div className="content-visibility-auto"><Skills /></div>
-        <div className="content-visibility-auto"><Certifications /></div>
-        <div className="content-visibility-auto"><Contact /></div>
+        <div className="content-visibility-auto">
+          <About />
+        </div>
+        <Flagship />
+        <div className="content-visibility-auto">
+          <Projects />
+        </div>
+        <div className="content-visibility-auto">
+          <Experience />
+        </div>
+        <Skills />
+        <div className="content-visibility-auto">
+          <Certifications />
+        </div>
+        <Contact />
         <Footer />
       </div>
       <ScrollKitty />
